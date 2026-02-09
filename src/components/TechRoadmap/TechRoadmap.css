@@ -1,0 +1,178 @@
+/* TechRoadmap Styles */
+.tech-roadmap .page-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.roadmap-container {
+    margin-bottom: var(--spacing-xl);
+    overflow-x: auto;
+    padding: var(--spacing-md);
+}
+
+.roadmap-flow {
+    display: flex;
+    gap: var(--spacing-md);
+    min-width: max-content;
+}
+
+.roadmap-level {
+    flex: 1;
+    min-width: 280px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.level-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border: 2px solid;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.level-header h3 {
+    flex: 1;
+    font-size: 0.9375rem;
+    margin: 0;
+}
+
+.level-icon {
+    font-size: 1.25rem;
+}
+
+.level-items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    min-height: 200px;
+}
+
+.roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent-color);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.roadmap-item:hover {
+    background: var(--bg-glass);
+    transform: translateX(4px);
+}
+
+.item-content h4 {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.item-content p {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.item-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.roadmap-item:hover .item-actions {
+    opacity: 1;
+}
+
+.btn-xs {
+    padding: var(--spacing-xs);
+    font-size: 0.75rem;
+}
+
+.btn-sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8125rem;
+}
+
+/* Inline Form */
+.inline-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    animation: fadeIn var(--transition-fast);
+}
+
+.inline-form .input,
+.inline-form .textarea {
+    background: var(--bg-primary);
+    font-size: 0.8125rem;
+    padding: var(--spacing-sm);
+}
+
+.inline-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}
+
+/* Level Connector */
+.level-connector {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Info Card */
+.info-card {
+    margin-bottom: var(--spacing-xl);
+}
+
+.info-card h4 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.info-card li {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm);
+    background: var(--bg-glass);
+    border-radius: var(--radius-sm);
+}
+
+.info-card strong {
+    color: var(--text-primary);
+}
+
+/* Step Navigation */
+.step-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--border-color);
+}
