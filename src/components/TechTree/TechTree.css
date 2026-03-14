@@ -172,3 +172,24 @@
     padding-top: var(--spacing-xl);
     border-top: 1px solid var(--border-color);
 }
+/* 노드 편집 모달 */
+.node-edit-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.node-edit-modal {
+    width: 420px;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.node-edit-modal h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}

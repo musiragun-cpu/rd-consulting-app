@@ -1,0 +1,97 @@
+/* PDF Import 스타일 */
+.pdf-import {
+    margin-top: 0.5rem;
+}
+
+.pdf-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    border: 1.5px dashed var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.pdf-upload-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+}
+
+.pdf-loading {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+}
+
+.pdf-spinner {
+    animation: spin 1.2s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.pdf-error {
+    font-size: 0.8rem;
+    color: #ef4444;
+    margin: 0.25rem 0 0;
+}
+
+/* Preview */
+.pdf-preview {
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+}
+
+.pdf-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.pdf-pages {
+    font-size: 0.75rem;
+    background: var(--bg-tertiary, var(--bg-secondary));
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+}
+
+.pdf-fulltext {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+}
+
+.pdf-fulltext summary {
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0.3rem 0;
+}
+
+.pdf-text-preview {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 200px;
+    overflow-y: auto;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}

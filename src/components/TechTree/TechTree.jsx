@@ -1,5 +1,5 @@
 // 기술 트리 페이지 (최종기술 → 모듈기술 → 단위기술 → 요소기술)
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useEffect, useState } from 'react';
 import {
     ReactFlow,
     Background,
@@ -27,9 +27,19 @@ const nodeTypes = {
     techNode: TechNode
 };
 
+// 컴포넌트 외부에서 순수함수로 위치 생성
+function getRandomPosition() {
+    return {
+        x: Math.floor(Math.random() * 400) + 100,
+        y: Math.floor(Math.random() * 300) + 100
+    };
+}
+
 export default function TechTree() {
-    const { currentProject, goToNextStep, goToPrevStep, openModal } = useProjectStore();
+    const { currentProject, goToNextStep, goToPrevStep } = useProjectStore();
     const { selectedNode, setSelectedNode } = useTechTreeStore();
+    const [editingNode, setEditingNode] = useState(null); // 더블클릭 편집용
+    const [editForm, setEditForm] = useState({ name: '', description: '', quantitativeGoal: '' });
 
     // DB에서 노드와 엣지 조회
     const dbNodes = useLiveQuery(
@@ -74,6 +84,15 @@ export default function TechTree() {
     const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
+    // DB 변경 시 React Flow 상태와 동기화
+    useEffect(() => {
+        setNodes(initialNodes);
+    }, [initialNodes, setNodes]);
+
+    useEffect(() => {
+        setEdges(initialEdges);
+    }, [initialEdges, setEdges]);
+
     const onConnect = useCallback(async (params) => {
         if (!currentProject) return;
 
@@ -86,7 +105,7 @@ export default function TechTree() {
             sourceId: parseInt(params.source),
             targetId: parseInt(params.target)
         });
-    }, [edges, currentProject]);
+    }, [edges, currentProject, setEdges]);
 
     const handleAddNode = async (type) => {
         if (!currentProject) {
@@ -94,20 +113,22 @@ export default function TechTree() {
             return;
         }
 
+        const position = getRandomPosition();
+
         const id = await db.techTreeNodes.add({
             projectId: currentProject.id,
             type,
             name: `새 ${NODE_TYPES.find(t => t.type === type)?.label || '기술'}`,
             description: '',
             quantitativeGoal: '',
-            position: { x: Math.random() * 400 + 100, y: Math.random() * 300 + 100 }
+            position
         });
 
         const nodeType = NODE_TYPES.find(t => t.type === type);
         setNodes(nds => [...nds, {
             id: String(id),
             type: 'techNode',
-            position: { x: Math.random() * 400 + 100, y: Math.random() * 300 + 100 },
+            position,
             data: {
                 label: `새 ${nodeType?.label || '기술'}`,
                 nodeType: type,
@@ -120,6 +141,27 @@ export default function TechTree() {
     const onNodeClick = (event, node) => {
         setSelectedNode(node);
     };
+
+    const onNodeDoubleClick = (event, node) => {
+        setEditingNode(node);
+        setEditForm({
+            name: node.data.label || '',
+            description: node.data.description || '',
+            quantitativeGoal: node.data.quantitativeGoal || '',
+        });
+    };
+
+    const handleEditSave = async () => {
+        if (!editingNode) return;
+        await db.techTreeNodes.update(parseInt(editingNode.id), {
+            name: editForm.name,
+            description: editForm.description,
+            quantitativeGoal: editForm.quantitativeGoal,
+        });
+        setEditingNode(null);
+    };
+
+    const handleEditCancel = () => setEditingNode(null);
 
     const handleNodeDragStop = async (event, node) => {
         await db.techTreeNodes.update(parseInt(node.id), {
@@ -175,6 +217,49 @@ export default function TechTree() {
                 )}
             </div>
 
+            {/* 노드 편집 모달 */}
+            {editingNode && (
+                <div className="node-edit-overlay" onClick={handleEditCancel}>
+                    <div className="node-edit-modal glass-card" onClick={e => e.stopPropagation()}>
+                        <h3>🌳 노드 편집</h3>
+                        <div className="form-group">
+                            <label className="label">기술명 *</label>
+                            <input
+                                type="text"
+                                className="input"
+                                value={editForm.name}
+                                onChange={e => setEditForm(prev => ({ ...prev, name: e.target.value }))}
+                                autoFocus
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label className="label">설명</label>
+                            <textarea
+                                className="textarea"
+                                rows={3}
+                                value={editForm.description}
+                                onChange={e => setEditForm(prev => ({ ...prev, description: e.target.value }))}
+                                placeholder="기술에 대한 설명"
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label className="label">정량 목표</label>
+                            <input
+                                type="text"
+                                className="input"
+                                value={editForm.quantitativeGoal}
+                                onChange={e => setEditForm(prev => ({ ...prev, quantitativeGoal: e.target.value }))}
+                                placeholder="예: 처리속도 95% 향상"
+                            />
+                        </div>
+                        <div className="form-actions">
+                            <button className="btn btn-secondary" onClick={handleEditCancel}>취소</button>
+                            <button className="btn btn-primary" onClick={handleEditSave}>저장</button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {/* React Flow 캔버스 */}
             <div className="tree-canvas">
                 <ReactFlow
@@ -184,6 +269,7 @@ export default function TechTree() {
                     onEdgesChange={onEdgesChange}
                     onConnect={onConnect}
                     onNodeClick={onNodeClick}
+                    onNodeDoubleClick={onNodeDoubleClick}
                     onNodeDragStop={handleNodeDragStop}
                     nodeTypes={nodeTypes}
                     fitView

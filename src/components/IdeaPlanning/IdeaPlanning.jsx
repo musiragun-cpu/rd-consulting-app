@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../data/database';
 import { useProjectStore } from '../../stores/store';
+import References from '../References/References';
 import './IdeaPlanning.css';
 
 export default function IdeaPlanning() {
@@ -163,6 +164,12 @@ export default function IdeaPlanning() {
                                 </div>
                             )}
                         </div>
+                        <References
+                            projectId={currentProject?.id}
+                            targetType="idea"
+                            targetId={idea.id}
+                            label="참고자료 (특허/보고서/로드맵)"
+                        />
                         <div className="idea-footer">
                             <span className="badge">
                                 {new Date(idea.createdAt).toLocaleDateString('ko-KR')}

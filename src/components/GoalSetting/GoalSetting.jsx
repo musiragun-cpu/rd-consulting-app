@@ -16,6 +16,7 @@ const GOAL_CATEGORIES = [
 export default function GoalSetting() {
     const { currentProject, goToNextStep, goToPrevStep } = useProjectStore();
     const [isAdding, setIsAdding] = useState(false);
+    const [editingId, setEditingId] = useState(null);
     const [activeTab, setActiveTab] = useState('quantitative');
     const [formData, setFormData] = useState({
         type: 'quantitative',
@@ -36,25 +37,29 @@ export default function GoalSetting() {
     const quantitativeGoals = goals?.filter(g => g.type === 'quantitative') || [];
     const qualitativeGoals = goals?.filter(g => g.type === 'qualitative') || [];
 
+    const resetForm = () => {
+        setFormData({ type: activeTab, category: 'performance', description: '', targetValue: '', unit: '', deadline: '' });
+        setIsAdding(false);
+        setEditingId(null);
+    };
+
+    const handleEdit = (goal) => {
+        setFormData({ category: goal.category, description: goal.description, targetValue: goal.targetValue || '', unit: goal.unit || '', deadline: goal.deadline || '' });
+        setActiveTab(goal.type);
+        setEditingId(goal.id);
+        setIsAdding(true);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!currentProject) return;
-
         try {
-            await db.goals.add({
-                ...formData,
-                projectId: currentProject.id,
-                type: activeTab
-            });
-            setFormData({
-                type: activeTab,
-                category: 'performance',
-                description: '',
-                targetValue: '',
-                unit: '',
-                deadline: ''
-            });
-            setIsAdding(false);
+            if (editingId) {
+                await db.goals.update(editingId, { ...formData, type: activeTab });
+            } else {
+                await db.goals.add({ ...formData, projectId: currentProject.id, type: activeTab });
+            }
+            resetForm();
         } catch (error) {
             console.error('목표 저장 실패:', error);
         }
@@ -75,7 +80,7 @@ export default function GoalSetting() {
                         기술개발의 정량적/정성적 목표를 정의합니다.
                     </p>
                 </div>
-                <button className="btn btn-primary" onClick={() => setIsAdding(true)}>
+                <button className="btn btn-primary" onClick={() => { setEditingId(null); setIsAdding(true); }}>
                     <span>+</span> 새 목표
                 </button>
             </div>
@@ -99,7 +104,7 @@ export default function GoalSetting() {
             {/* 입력 폼 */}
             {isAdding && (
                 <div className="glass-card form-card animate-fadeIn">
-                    <h3>{activeTab === 'quantitative' ? '정량적' : '정성적'} 목표 추가</h3>
+                    <h3>{editingId ? '목표 수정' : `${activeTab === 'quantitative' ? '정량적' : '정성적'} 목표 추가`}</h3>
                     <form onSubmit={handleSubmit}>
                         <div className="form-row">
                             <div className="form-group">
@@ -166,10 +171,12 @@ export default function GoalSetting() {
                         )}
 
                         <div className="form-actions">
-                            <button type="button" className="btn btn-secondary" onClick={() => setIsAdding(false)}>
+                            <button type="button" className="btn btn-secondary" onClick={resetForm}>
                                 취소
                             </button>
-                            <button type="submit" className="btn btn-primary">저장</button>
+                            <button type="submit" className="btn btn-primary">
+                                {editingId ? '수정' : '저장'}
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -185,9 +192,10 @@ export default function GoalSetting() {
                                 <span className="goal-category">
                                     {category?.icon} {category?.label}
                                 </span>
-                                <button className="btn btn-ghost" onClick={() => handleDelete(goal.id)}>
-                                    🗑️
-                                </button>
+                                <div>
+                                    <button className="btn btn-ghost" onClick={() => handleEdit(goal)}>✏️</button>
+                                    <button className="btn btn-ghost" onClick={() => handleDelete(goal.id)}>🗑️</button>
+                                </div>
                             </div>
                             <p className="goal-description">{goal.description}</p>
                             {goal.type === 'quantitative' && goal.targetValue && (

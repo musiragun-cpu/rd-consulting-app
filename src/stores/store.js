@@ -49,7 +49,7 @@ export const useProjectStore = create((set, get) => ({
     closeModal: () => set({ modalOpen: false, modalContent: null }),
 }));
 
-export const useTechTreeStore = create((set, get) => ({
+export const useTechTreeStore = create((set) => ({
     nodes: [],
     edges: [],
 

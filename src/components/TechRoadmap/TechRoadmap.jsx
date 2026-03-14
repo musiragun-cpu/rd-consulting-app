@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../data/database';
-import { useProjectStore, useRoadmapStore } from '../../stores/store';
+import { useProjectStore } from '../../stores/store';
+import References from '../References/References';
 import './TechRoadmap.css';
 
 const LEVELS = [
@@ -129,6 +130,12 @@ export default function TechRoadmap() {
                                                 🗑️
                                             </button>
                                         </div>
+                                        <References
+                                            projectId={currentProject?.id}
+                                            targetType="roadmapItem"
+                                            targetId={item.id}
+                                            label="참고자료"
+                                        />
                                     </div>
                                 ))}
 

@@ -1,0 +1,144 @@
+/* 참고자료 컴포넌트 스타일 */
+.references-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.references-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.references-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 폼 */
+.ref-form {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+}
+
+.ref-type-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.ref-type-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-color);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+.ref-type-btn input[type=radio] {
+    display: none;
+}
+
+.ref-type-btn.active {
+    border-color: var(--type-color);
+    background: color-mix(in srgb, var(--type-color) 12%, transparent);
+    color: var(--type-color);
+    font-weight: 600;
+}
+
+.ref-type-btn:hover:not(.active) {
+    border-color: var(--type-color);
+    color: var(--type-color);
+}
+
+/* 목록 */
+.ref-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ref-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    background: color-mix(in srgb, var(--type-color) 6%, var(--bg-secondary));
+    border: 1px solid color-mix(in srgb, var(--type-color) 25%, transparent);
+    border-radius: 8px;
+    border-left: 3px solid var(--type-color);
+}
+
+.ref-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.ref-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--type-color);
+    white-space: nowrap;
+    padding-top: 1px;
+}
+
+.ref-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ref-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.ref-title:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.ref-memo {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin: 0.2rem 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ref-actions {
+    display: flex;
+    gap: 0.2rem;
+    flex-shrink: 0;
+}
+
+.ref-empty {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin: 0;
+}

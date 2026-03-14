@@ -1,4 +1,4 @@
-/* Schedule Styles */
+/* Schedule / Gantt Chart Styles */
 .schedule .page-header {
     display: flex;
     justify-content: space-between;
@@ -6,164 +6,257 @@
     margin-bottom: var(--spacing-lg);
 }
 
-.schedule-type-selector {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-}
+.form-card { margin-bottom: var(--spacing-lg); }
+.form-card h3 { margin-bottom: var(--spacing-lg); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); }
+.form-group { margin-bottom: var(--spacing-md); }
+.form-actions { display: flex; justify-content: flex-end; gap: var(--spacing-md); margin-top: var(--spacing-lg); }
 
-.selector-label {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.form-card {
-    margin-bottom: var(--spacing-lg);
-}
-
-.form-card h3 {
-    margin-bottom: var(--spacing-lg);
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-lg);
-}
-
-.form-group {
-    margin-bottom: var(--spacing-md);
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--spacing-md);
-    margin-top: var(--spacing-lg);
-}
-
-/* Gantt Chart */
-.gantt-container {
-    padding: 0;
-    overflow: hidden;
-    margin-bottom: var(--spacing-xl);
-}
-
-.gantt-header {
-    display: grid;
-    grid-template-columns: 250px 1fr 150px;
-    background: var(--bg-tertiary);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.gantt-task-header,
-.gantt-timeline-header {
-    padding: var(--spacing-md) var(--spacing-lg);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-.gantt-body {
-    min-height: 200px;
-}
-
-.gantt-row {
-    display: grid;
-    grid-template-columns: 250px 1fr 150px;
-    border-bottom: 1px solid var(--border-color);
-    transition: background var(--transition-fast);
-}
-
-.gantt-row:hover {
-    background: var(--bg-glass);
-}
-
-.gantt-task {
-    padding: var(--spacing-md) var(--spacing-lg);
-    border-right: 1px solid var(--border-color);
-}
-
-.task-name {
-    font-size: 0.875rem;
-    font-weight: 500;
-    display: block;
-    margin-bottom: var(--spacing-xs);
-}
-
-.task-dates {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-.gantt-timeline {
-    padding: var(--spacing-md);
-    position: relative;
-    background: var(--bg-glass);
-}
-
-.gantt-bar {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 24px;
-    background: var(--bg-tertiary);
-    border-radius: var(--radius-sm);
-    min-width: 60px;
-    overflow: hidden;
-}
-
-.gantt-progress {
-    height: 100%;
-    background: var(--gradient-primary);
-    transition: width var(--transition-base);
-}
-
-.progress-label {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.gantt-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm);
-}
-
-.progress-slider {
-    width: 80px;
-    height: 4px;
+.progress-slider-large {
+    width: 100%;
+    height: 6px;
     -webkit-appearance: none;
     appearance: none;
     background: var(--bg-tertiary);
-    border-radius: 2px;
+    border-radius: 3px;
     outline: none;
+    margin-top: 0.5rem;
 }
-
-.progress-slider::-webkit-slider-thumb {
+.progress-slider-large::-webkit-slider-thumb {
     -webkit-appearance: none;
-    appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 16px; height: 16px;
     background: var(--accent-primary);
     border-radius: 50%;
     cursor: pointer;
 }
 
-.empty-message {
-    padding: var(--spacing-2xl);
+/* Gantt Wrap */
+.gantt-wrap {
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+}
+
+.gantt-empty {
+    padding: 3rem;
     text-align: center;
     color: var(--text-muted);
-    grid-column: 1 / -1;
+    font-size: 0.9rem;
+}
+
+.gantt-scroll {
+    overflow-x: auto;
+    min-width: 0;
+}
+
+/* 2-column grid: label | chart */
+.gantt-grid,
+.gantt-row-item {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gantt-grid { background: color-mix(in srgb, var(--bg-secondary) 80%, transparent); }
+
+.gantt-label-col {
+    padding: 0.6rem 1rem;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.gantt-chart-col {
+    position: relative;
+    min-height: 40px;
+}
+
+/* 월 헤더 */
+.gantt-months {
+    position: relative;
+    height: 28px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gantt-month {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.gantt-month-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border-color);
+    opacity: 0.5;
+}
+
+/* 오늘 선 */
+.gantt-today {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: #ef4444;
+    z-index: 10;
+}
+
+.gantt-today-label {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.65rem;
+    color: #ef4444;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 행 */
+.gantt-row-item:hover {
+    background: var(--bg-glass);
+}
+
+.gantt-task-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.gantt-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.gantt-task-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gantt-task-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.gantt-task-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-shrink: 0;
+}
+
+.gantt-pct {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 28px;
+    text-align: right;
+}
+
+/* 바 */
+.gantt-bar-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.3rem 0;
+    gap: 0.2rem;
+}
+
+.gantt-bar-track {
+    position: relative;
+    height: 24px;
+    margin: 0 0.5rem;
+}
+
+.gantt-bar-outer {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.gantt-bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    border-radius: 4px 0 0 4px;
+    transition: width 0.3s ease;
+}
+
+.gantt-bar-label {
+    position: relative;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0 0.4rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 1;
+}
+
+/* 슬라이더 */
+.progress-slider {
+    width: calc(100% - 1rem);
+    margin: 0 0.5rem;
+    height: 3px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-tertiary);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px; height: 12px;
+    background: var(--color, var(--accent-primary));
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* 요약 */
+.gantt-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.summary-value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
 }
 
 /* Step Navigation */

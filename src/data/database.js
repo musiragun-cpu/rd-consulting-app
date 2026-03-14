@@ -3,6 +3,11 @@ import Dexie from 'dexie';
 
 export const db = new Dexie('RDConsultingDB');
 
+db.version(2).stores({
+    // 참고자료 (특허, 보고서, 기술로드맵 등) — extractedText, fileName 포함
+    references: '++id, projectId, [targetType+targetId], type, title, createdAt',
+});
+
 db.version(1).stores({
     // 프로젝트 정보
     projects: '++id, name, createdAt, updatedAt',
